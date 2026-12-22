@@ -1,0 +1,51 @@
+C901 `validar_sequencia` is too complex (7 > 5)
+   --> main.py:188:5
+    |
+188 | def validar_sequencia(dados):
+    |     ^^^^^^^^^^^^^^^^^
+189 |     if not isinstance(dados, dict):
+190 |         return None, 'Corpo JSON inválido.'
+    |
+
+C901 `get_similares` is too complex (6 > 5)
+   --> main.py:303:5
+    |
+302 | @app.route('/similares')
+303 | def get_similares():
+    |     ^^^^^^^^^^^^^
+304 |     # tratando request
+305 |     acordes_tag = request.args.get('acordes')
+    |
+
+F811 Redefinition of unused `get_similares` from line 303
+   --> main.py:361:5
+    |
+359 |     return colecao[sl:sl+TAM_PAGINA]
+360 |
+361 | def get_similares(acordes, generos_key, id_musica = None):
+    |     ^^^^^^^^^^^^^ `get_similares` redefined here
+362 |
+363 |     # filtra para melhor desempenho
+    |
+   ::: main.py:303:5
+    |
+302 | @app.route('/similares')
+303 | def get_similares():
+    |     ------------- previous definition of `get_similares` here
+304 |     # tratando request
+305 |     acordes_tag = request.args.get('acordes')
+    |
+help: Remove definition: `get_similares`
+
+PLR0913 Too many parameters in function definition (9 > 5)
+ --> musica.py:3:9
+  |
+1 | class Musica:
+2 |
+3 |     def __init__(self, id_artista, nome_artista, id_musica, nome_musica,
+  |         ^^^^^^^^
+4 |     
+5 |             genero, popularidade, seqs_famosas, tom, cifra):
+  |
+
+Found 4 errors.

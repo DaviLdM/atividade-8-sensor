@@ -1,0 +1,14 @@
+{
+  "referencia": "aa245ba",
+  "opencode": "1.18.35",
+  "ruff": "0.17.8",
+  "regras": "C901,PLR0911,PLR0912,PLR0913,PLR0915,F811",
+  "limite": 5,
+  "original": 7,
+  "testes": 8,
+  "alertas_permitidos": [
+    ["main.py","C901","`get_similares` is too complex (6 > 5)"],
+    ["main.py","F811","Redefinition of unused `get_similares` from line #: `get_similares` redefined here"],
+    ["musica.py","PLR0913","Too many parameters in function definition (9 > 5)"]
+  ]
+}

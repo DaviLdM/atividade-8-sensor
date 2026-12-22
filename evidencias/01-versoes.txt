@@ -1,0 +1,4 @@
+Python 3.12.3
+ruff 0.17.8
+1.18.35
+git version 2.43.0

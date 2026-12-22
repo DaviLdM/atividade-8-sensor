@@ -1,0 +1,13 @@
+test_api_contrato (test_sequencias.SequenciasTest.test_api_contrato) ... ok
+test_busca_nova_sequencia_e_listagem (test_sequencias.SequenciasTest.test_busca_nova_sequencia_e_listagem) ... ok
+test_busca_sequencia_com_repeticao (test_sequencias.SequenciasTest.test_busca_sequencia_com_repeticao) ... ok
+test_cadastro_validacao_e_duplicidade (test_sequencias.SequenciasTest.test_cadastro_validacao_e_duplicidade) ... ok
+test_filtro_genero_na_busca_por_sequencia (test_sequencias.SequenciasTest.test_filtro_genero_na_busca_por_sequencia) ... ok
+test_matcher (test_sequencias.SequenciasTest.test_matcher) ... ok
+test_regressao_seis_sequencias (test_sequencias.SequenciasTest.test_regressao_seis_sequencias) ... ok
+test_seed_idempotente (test_sequencias.SequenciasTest.test_seed_idempotente) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.566s
+
+OK
