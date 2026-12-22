@@ -185,15 +185,26 @@ def criar_sequencia(nome, lista_acordes):
         conexao.close()
 
 
-def validar_sequencia(dados):
-    if not isinstance(dados, dict):
-        return None, 'Corpo JSON inválido.'
-    lista_acordes = dados.get('acordes')
-    if not isinstance(lista_acordes, list) or not 2 <= len(lista_acordes) <= 12:
-        return None, 'A sequência deve ter entre 2 e 12 acordes.'
-    if not all(isinstance(item, str) and item in acordes for item in lista_acordes):
-        return None, 'Acorde inválido.'
-    nome = dados.get('nome')
+def _acordes_sequencia_validos(lista_acordes):
+    for item in lista_acordes:
+        if not isinstance(item, str):
+            return False
+        if item not in acordes:
+            return False
+    return True
+
+
+def _erro_lista_acordes(lista_acordes):
+    if not isinstance(lista_acordes, list):
+        return 'A sequência deve ter entre 2 e 12 acordes.'
+    if not 2 <= len(lista_acordes) <= 12:
+        return 'A sequência deve ter entre 2 e 12 acordes.'
+    if not _acordes_sequencia_validos(lista_acordes):
+        return 'Acorde inválido.'
+    return None
+
+
+def _normalizar_nome_sequencia(nome):
     if nome is None:
         nome = ''
     if not isinstance(nome, str):
@@ -201,7 +212,19 @@ def validar_sequencia(dados):
     nome = nome.strip()
     if len(nome) > 80:
         return None, 'O nome deve ter no máximo 80 caracteres.'
-    return (nome or None, lista_acordes), None
+    return nome or None, None
+
+
+def validar_sequencia(dados):
+    if not isinstance(dados, dict):
+        return None, 'Corpo JSON inválido.'
+    erro = _erro_lista_acordes(dados.get('acordes'))
+    if erro:
+        return None, erro
+    nome, erro = _normalizar_nome_sequencia(dados.get('nome'))
+    if erro:
+        return None, erro
+    return (nome, dados.get('acordes')), None
 
 
 def sequencia_compativel(cifra, seq, cifra_conjunto=None):
